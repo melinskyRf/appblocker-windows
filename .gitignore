@@ -1,0 +1,25 @@
+# Visual Studio files
+.vs/
+*.ipch
+*.suo
+*.user
+*.sln.docstates
+
+# Build outputs
+x64/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.iobj
+*.ipdb
+*.log
+*.exe
+*.dll
+
+# Large files
+*.rar
+*.zip
+*.7z
