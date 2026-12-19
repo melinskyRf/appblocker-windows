@@ -1,71 +1,30 @@
-# AppBlocker - Windows Service
+# AppBlocker · Windows
 
-> **Projeto Legítimo** - Serviço Windows para controle e bloqueio de processos, útil para administração de sistemas e controles parentais.
+Projeto de controle de aplicativos no Windows com painel React e código nativo em C++.
 
-[![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white)](#)
-[![Windows](https://img.shields.io/badge/Windows-10/11-0078D4?style=flat-square&logo=windows&logoColor=white)](#)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](#)
+## Como explorar
 
-## Sobre o Projeto
+Experimente adicionar e remover nomes de executáveis no painel web. O código nativo está separado da demonstração visual.
 
-O **AppBlocker** é um serviço Windows que monitora e termina processos bloqueados. Lê uma lista de processos proibidos de um arquivo de configuração e os encerra automaticamente.
+## Desenvolvimento local
 
-### Objetivo Educativo
+O projeto usa React, TypeScript e Vite. Use Node.js 22.13+ e npm. Na raiz do repositório, execute
 
-- Desenvolvimento de serviços Windows com C++
-- Uso de APIs de processos do Windows
-- Monitoramento contínuo de processos
-- Gerenciamento de arquivos de configuração
-
-## Funcionalidades
-
-- Execução como serviço Windows
-- Leitura de lista de processos bloqueados
-- Polling a cada 300ms
-- Reload automático quando o arquivo muda
-- Logging de processos terminados
-
-## Tecnologias
-
-| Tecnologia | Uso |
-|------------|-----|
-| C++ | Linguagem principal |
-| Windows API | Serviços, processos |
-| Visual Studio | IDE |
-
-## Como Usar
-
-1. Compile o projeto no Visual Studio
-2. Instale como serviço:
-```cmd
-sc create AppBlocker binPath= "C:\Program Files\AppBlocker\AppBlocker.exe"
-sc start AppBlocker
+```sh
+cd app-guard-main/app-guard-main
+npm ci --legacy-peer-deps
 ```
 
-3. Configure `blocked.txt`:
-```
-notepad.exe
-chrome.exe
-firefox.exe
-```
+Inicie com `npm run dev` e abra o endereço indicado pelo terminal.
 
-## Estrutura
+## Onde alterar
 
-```
-PRocjsct/
-├── ConsoleApplication1/
-│   └── ConsoleApplication1.cpp   # Código principal do serviço
-├── app-guard-main/
-│   └── AppBlocker/main.cpp       # Placeholder
-└── README.md
-```
+- [Estrutura da aplicação](app-guard-main/app-guard-main/src/App.tsx)
+- [`src/pages/Index.tsx`](app-guard-main/app-guard-main/src/pages/Index.tsx)
+- [Dependências e comandos](app-guard-main/app-guard-main/package.json)
 
-## Autor
+O painel mantém os itens em memória. O build web não instala serviços. Os projetos do Visual Studio ficam em ConsoleApplication1 e Project1.
 
-**Rafael Melinsky** - Desenvolvedor
+## Validação e publicação
 
-- GitHub: [@melinskyRf](https://github.com/melinskyRf)
-
----
-
-> ✅ **Projeto Legítimo** - Ferramenta de administração de sistemas.
+Use `npm test` para rodar a suíte local. Use `npm run lint` para verificar o código. Gere a versão de produção com `npm run build`. Publique o conteúdo de `dist/`. Configure o servidor para devolver `index.html` ao abrir uma rota do aplicativo diretamente.
